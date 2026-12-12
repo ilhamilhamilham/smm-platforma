@@ -176,6 +176,9 @@ h1 .mark,h2 .mark{color:var(--neon-fg);text-shadow:var(--neon-glow);animation:ne
 .done-btn .ck{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px}
 .done-btn.on{background:var(--lime);color:var(--on-accent)}
 .done-btn.on .ck{background:#061027;color:var(--lime);border-color:#061027}
+.slide-fig{margin:0 0 18px;border:2.5px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:6px 6px 0 var(--shadow-c)}
+.slide-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.slide-fig figcaption{padding:12px 18px;font-size:15px;color:var(--fg-2);border-top:2px solid var(--grey)}
 .takeaway{display:flex;gap:12px;align-items:center;background:var(--lime);color:var(--on-accent);border:2.5px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:800;font-size:17px;box-shadow:var(--shadow-sm)}
 .takeaway::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:#061027 radial-gradient(circle,#9CFF00 30%,transparent 32%)}
 .quote{font-family:var(--f-accent);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
@@ -1034,10 +1037,12 @@ d01:{num:'01',title:'Marketinq və rəqəmsal marketinq',accent:'biz niyə alır
  meta:['120 dəqiqə','8 oyun','Portfolio #1'],s1:'10 dünya keysi',s2:'Portfolio #1',
  blocks:[
   {id:'b1',t:'Fərq parçadadır, yoxsa başımızda?',sub:'Açılış oyunu · 5 dəqiqə',c:[
+   {k:'slide',src:'img/d01/b1-ferq.webp',alt:'Eyni parçadan iki futbolka: 8 ₼ və 250 ₼'},
    {k:'game'},
    {k:'take',text:'Parça eynidir. Qiymət fərqini insanların başındakı məna yaradır. Marketinq o mənanı qurur.'},
    {k:'teacher',title:'Oyunu necə aparmaq',items:[['1. Səsvermə','Hər futbolka üçün əl qaldırmaqla qiymət soruş. Nəticəni lövhəyə yaz.'],['2. Sual','“B niyə bahadır? Parça fərqlidirmi?” Cavabları dinlə: status, keyfiyyət hissi, hekayə.'],['3. Körpü','“Bu gün o fərqi kim, necə yaradır, onu öyrənəcəyik” de və tərifə keç.']]}]},
   {id:'b2',t:'Marketinq nədir?',sub:'Reklam, PR, satış və brend fərqi',c:[
+   {k:'slide',src:'img/d01/b2-marketinq-nedir.webp',alt:'Toy nümunəsi: reklam, PR, satış, brend və marketinq'},
    {k:'pair',items:[{k:'def',tag:'Tərif',text:'Marketinq insanın **ehtiyacını anlamaq**, ona **dəyər yaratmaq** və bu dəyəri **doğru insana** çatdırmaq prosesidir.'},{k:'quote',text:'Marketinqin məqsədi satışı lazımsız etməkdir.',by:'Peter Drucker. Müştərini o qədər yaxşı tanı ki, məhsul özü-özünü satsın.'}]},
    {k:'table',head:['Anlayış','Toy nümunəsi','SMM-də'],rows:[['Reklam','Toyda deyirsən: “Mən əla oğlanam.”','Ödənişli post, Meta reklamı'],['PR','Dostun deyir: “O, əla oğlandır.”','Bloger, media, rəylər'],['Satış','Telefon nömrəsini istəyirsən.','DM, WhatsApp, link'],['Marketinq','Toya kimin gələcəyini, nə geyinəcəyini, kiminlə danışacağını əvvəlcədən bilirsən.','Strategiya, hədəf kütlə, plan'],['Brend','O sənə özü yaxınlaşır, çünki səni artıq tanıyır.','Sadiq izləyici, təkrar alış']]},
    {k:'sort',id:'s-adpr',title:'Reklam, PR, satış, yoxsa brend?',how:'Hər vəziyyət üçün düzgün sözü seç.',cats:['Reklam','PR','Satış','Brend'],items:[
@@ -1047,6 +1052,7 @@ d01:{num:'01',title:'Marketinq və rəqəmsal marketinq',accent:'biz niyə alır
      ['İnsan “mən yalnız bu brendin ayaqqabısını geyinirəm” deyir.',3,'Seçim artıq beynində verilib.']]},
    {k:'take',text:'Reklam görünməkdir. Marketinq niyə görünməli olduğunu bilməkdir.'}]},
   {id:'b3',t:'Marketinqin 5 komponenti',sub:'Uğur bir hərəkət deyil, sistemdir',c:[
+   {k:'slide',src:'img/d01/b3-5-komponent.webp',alt:'Marketinqin 5 komponenti'},
    {k:'cards',cols:'gauto',num:'chip',tone:'cycle',items:[{h:'Araşdırma',p:'Müştərini və ehtiyacını öyrənmək'},{h:'Məhsul',p:'Uyğun və faydalı həll yaratmaq'},{h:'Qiymət',p:'Dəyərə və rəqabətə uyğun təklif'},{h:'Təqdimat',p:'Mesaj, reklam, kontent'},{h:'Paylama',p:'Məhsulu doğru kanala çatdırmaq'}]},
    {k:'take',text:'SMM yalnız “Təqdimat” hissəsidir. Qalan dördünü bilməyən SMM-çi yalnız post atır.'}]},
   {id:'b4',t:'Biz niyə alırıq?',sub:'7 səbəb, 1 formula və milkşeyk',c:[
@@ -3892,6 +3898,7 @@ function comp(c){
   case 'quote': return `<div class="card deep"><p class="quote" style="color:#fff">“${esc(c.text)}”</p><p style="margin-top:10px">${md(c.by)}</p></div>`;
   case 'pair': return `<div class="grid g2">${c.items.map(comp).join('')}</div>`;
   case 'table': return `<div class="tbl-wrap"><table><thead><tr>${c.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map((d,i)=>`<td ${r.length<c.head.length&&i===r.length-1?`colspan="${c.head.length-r.length+1}"`:''}>${i===0?tlogo(d):''}${md(d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'slide': return `<figure class="slide-fig"><img src="${c.src}" alt="${esc(c.alt||'')}" loading="lazy" width="1344" height="756">${c.cap?`<figcaption>${md(c.cap)}</figcaption>`:''}</figure>`;
   case 'take': return `<div class="takeaway"><span>${md(c.text)}</span></div>`;
   case 'formula': return `<div class="formula">${c.parts.map((p,i)=>`${i?`<b>${c.ops?c.ops[i-1]:'+'}</b>`:''}<span class="${i===c.parts.length-1&&c.res!==false?'res':''} ${c.ic?'f-ic':''}">${c.ic&&c.ic[i]?(c.ic[i][0]==='@'?logo(c.ic[i].slice(1)):`<svg viewBox="0 0 48 48" class="f-svg">${ICONS[c.ic[i]]}</svg>`):''}${esc(p)}</span>`).join('')}</div>`;
   case 'feature': return `<div class="card ${c.tone||''}"><div class="row-card">${c.char?`<div class="hopper">${bust(c.char,c.w||96,c.anim||'float')}</div>`:''}<div>
