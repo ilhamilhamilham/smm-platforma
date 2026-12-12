@@ -1005,6 +1005,28 @@ html.pres-on{overflow:hidden}
 :root[data-theme="light"] .m42-grid .mc42:nth-child(odd) .mc-ic{background:#F6D9C8!important}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .m42-grid .mc42:nth-child(even) .mc-ic{background:#DCDECE!important}}
 :root[data-theme="light"] .m42-grid .mc42:nth-child(even) .mc-ic{background:#DCDECE!important}
+
+/* road: kurs xəritəsi addımları */
+.road{display:grid;gap:0;margin:6px 0 4px;position:relative}
+.road-step{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;text-decoration:none;color:var(--fg);padding:12px 0;position:relative}
+.road-step:not(:last-child)::after{content:"";position:absolute;left:99px;bottom:-14px;height:28px;border-left:3px dashed var(--violet);z-index:0}
+.road-img{border:2.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--line);background:var(--surface);position:relative;z-index:1}
+.road-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.road-step:hover .road-img img{transform:scale(1.05)}
+.road-body{border:2.5px solid var(--line);border-radius:18px;background:var(--surface);padding:14px 18px;box-shadow:4px 4px 0 var(--line);display:grid;gap:6px}
+.road-step.you .road-body{background:var(--lime);color:var(--on-accent)}
+.road-step.you .road-body h3,.road-step.you .road-k{color:inherit}
+.takeaway b,.takeaway strong,.takeaway .mark{color:#9CFF00!important;-webkit-text-fill-color:#9CFF00!important}
+
+.road-step.fin .road-body{background:var(--lav,#E7E0FF)}
+.road-k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
+.road-step.you .road-k{color:var(--navy,#061027)}
+.road-body h3{margin:0;font-size:20px}
+.road-body p{margin:0}
+.road-out{justify-self:start;display:inline-flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;background:var(--bg)}
+.road-go{font-weight:800;color:var(--violet)}
+.road-n{width:44px;height:44px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-weight:800;border:2.5px solid var(--line);position:absolute;left:-14px;top:-4px;z-index:2}
+@media (max-width:700px){.road-step{grid-template-columns:110px 1fr;gap:12px}.road-step:not(:last-child)::after{left:54px}.road-body h3{font-size:17px}.road-n{width:34px;height:34px;font-size:14px}}
 </style>
 <div class="topbar" id="topbar"></div><div class="app"><aside class="side" id="side"></aside><main class="main" id="view"></main></div>
 <script>
@@ -3956,6 +3978,7 @@ function comp(c){
   case 'quote': return `<div class="card deep"><p class="quote" style="color:#fff">“${esc(c.text)}”</p><p style="margin-top:10px">${md(c.by)}</p></div>`;
   case 'pair': return `<div class="grid g2">${c.items.map(comp).join('')}</div>`;
   case 'table': return `<div class="tbl-wrap"><table><thead><tr>${c.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map((d,i)=>`<td ${r.length<c.head.length&&i===r.length-1?`colspan="${c.head.length-r.length+1}"`:''}>${i===0?tlogo(d):''}${md(d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'road': return roadComp(c);
   case 'slide': return `<figure class="slide-fig"><img src="${c.src}" alt="${esc(c.alt||'')}" loading="lazy" width="1344" height="756">${c.cap?`<figcaption>${md(c.cap)}</figcaption>`:''}</figure>`;
   case 'take': return `<div class="takeaway"><span>${md(c.text)}</span></div>`;
   case 'formula': return `<div class="formula">${c.parts.map((p,i)=>`${i?`<b>${c.ops?c.ops[i-1]:'+'}</b>`:''}<span class="${i===c.parts.length-1&&c.res!==false?'res':''} ${c.ic?'f-ic':''}">${c.ic&&c.ic[i]?(c.ic[i][0]==='@'?logo(c.ic[i].slice(1)):`<svg viewBox="0 0 48 48" class="f-svg">${ICONS[c.ic[i]]}</svg>`):''}${esc(p)}</span>`).join('')}</div>`;
@@ -4251,6 +4274,28 @@ function introCard(k='intro',bare=false){
     <div class="section-head"><div><span class="eyebrow">${esc(H.eyebrow)}</span><h2 style="margin-top:8px">${esc(I.nav)}</h2></div><span class="num">00</span></div>
     ${card}</section>`;
 }
+
+function roadComp(c){
+  const T={az:{you:'Sən buradasan',start:'Tanıtım dərsi',startP:'Kursla tanışlıq, marketinqin əsasları və AI komandan.',st:'Addım',les:'Dərslər',q:'Sual',out:'Nəticə',go:'Panelə keç',m2:'Telefonla peşəkar çəkiliş: məkan, model, məhsul, montaj.',fin:'Finiş',finH:'Portfolio + sertifikat',finP:'16 real iş, AI komandan və biznesin hazır kampaniyası.'},
+   en:{you:'You are here',start:'Intro lesson',startP:'Meet the course, marketing basics and your AI team.',st:'Step',les:'Lessons',q:'Question',out:'Result',go:'Open panel',m2:'Pro phone shooting: location, model, product, editing.',fin:'Finish',finH:'Portfolio + certificate',finP:'16 real works, your AI team and a ready campaign.'},
+   ru:{you:'Ты здесь',start:'Вводный урок',startP:'Знакомство с курсом, основы маркетинга и твоя AI-команда.',st:'Шаг',les:'Уроки',q:'Вопрос',out:'Результат',go:'Открыть',m2:'Профессиональная съёмка на телефон: место, модель, продукт, монтаж.',fin:'Финиш',finH:'Портфолио + сертификат',finP:'16 реальных работ, AI-команда и готовая кампания.'}}[LANG]||{};
+  const img=(k)=>(typeof HIMG!=='undefined'&&HIMG[k])?`<img src="${HIMG[k]}" alt="" loading="lazy" width="1152" height="864">`:'';
+  let n=0;const steps=[];
+  steps.push(`<div class="road-step you"><div class="road-img" style="background:var(--lime)">${img('p1')?'' :''}<div style="aspect-ratio:4/3;display:grid;place-items:center">${typeof cast==='function'?cast('student',110,''):''}</div></div><div class="road-body"><span class="road-k">📍 ${esc(T.you)}</span><h3>${esc(T.start)}</h3><p>${esc(T.startP)}</p></div></div>`);
+  C.panels.forEach((p,i)=>{n++;steps.push(`<a class="road-step" href="#panel${i+1}"><div class="road-img">${img('p'+(i+1))}<span class="road-n">${n}</span></div><div class="road-body"><span class="road-k">${esc(T.st)} ${n} · Panel 0${i+1} · ${esc(T.les)} ${String(i*2+1).padStart(2,'0')}–${String(i*2+2).padStart(2,'0')}</span><h3>${esc(p.title)}</h3><p><b>${esc(T.q)}:</b> ${esc(p.q)}</p><span class="road-out">🎯 ${esc(T.out)}: ${esc(p.out)}</span><span class="road-go">${esc(T.go)} →</span></div></a>`)});
+  n++;const m2=U('mod2').split(' · ');
+  steps.push(`<a class="road-step" href="#${C.intro2?'intro2':'home'}"><div class="road-img">${img('m2')}<span class="road-n">${n}</span></div><div class="road-body"><span class="road-k">${esc(T.st)} ${n} · ${esc(m2[0])}</span><h3>${esc(C.intro2?C.intro2.nav:(m2[1]||m2[0]))}</h3><p>${esc(T.m2)}</p></div></a>`);
+  steps.push(`<a class="road-step fin" href="#portfolio"><div class="road-img">${img('pf')}<span class="road-n">🏁</span></div><div class="road-body"><span class="road-k">${esc(T.fin)}</span><h3>${esc(T.finH)}</h3><p>${esc(T.finP)}</p></div></a>`);
+  return `<div class="road">${steps.join('')}</div>`;
+}
+(function(){
+  const ORDER=['i7','i1','i6','i4','i5','iC','i2','i3'];
+  ['az','en','ru'].forEach(L=>{const I=CONTENT[L]&&CONTENT[L].intro;if(!I)return;
+    I.blocks.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+    const m=I.blocks.find(b=>b.id==='i6');
+    if(m)m.c=m.c.map(x=>x.k==='table'?{k:'road'}:x);
+  });
+})();
 function vIntro(k='intro'){
   const I=C[k];
   const rows=C.panels.map((p,i)=>['Panel 0'+(i+1)+' · '+U('lessons')+' '+String(i*2+1).padStart(2,'0')+'–'+String(i*2+2).padStart(2,'0'),p.title+': '+p.q,p.out]).concat([C.intro2?[U('mod2').split(' · ')[0],U('mobi'),C.intro2.nav]:[U('mod2').split(' · ')[0]+' · '+U('lessons')+' 13–16',U('mobi'),C.mod2.join(', ')]]);
