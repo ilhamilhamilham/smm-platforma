@@ -447,6 +447,10 @@ td{color:var(--fg)}
 .t-logos .logo-chip svg{width:32px;height:22px}
 
 /* keys kartları: vahid dizayn */
+.cases.has-img{grid-template-columns:1fr;gap:26px}
+.cc-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-block:2.5px solid var(--line)}
+.cases.has-img .cc-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.cases.has-img .cc-body{grid-template-columns:1fr}}
 .case.cc{display:flex;flex-direction:column;padding:0;overflow:hidden;transition:transform .2s ease}
 .case.cc:hover{transform:translateY(-3px)}
 .cc-head{background:var(--cbg);padding:16px 18px;display:flex;align-items:center;gap:14px;border-bottom:2.5px solid var(--line)}
@@ -1021,20 +1025,18 @@ panel1:{eyebrow:'Modul 1 · Panel 01 · Həftə 1',title:'Marketinq **düşünc�
  sysHead:['Nə','Dərs 01','Dərs 02'],
  sysRows:[['Dərsdə oyun','Futbolka oyunu, “Reklam yoxsa PR?”, beyin tələləri, keysi tap, SMM sütunları, metriki tap','Seqment çeşidləmə, triggeri tap, arxetipi tap, filter oyunu, Vüqarın yolu'],['Tapşırıq A','Yerli brend: “Niyə alırlar?” kartı','Persona + müştəri yolu'],['Tapşırıq B','Öz biznesin: kart + USP','Persona + müştəri yolu + mövqe xəritəsi + kanvas'],['Portfolio','#1 Brend kartı','#2 Brend platforması'],['Həftənin keysi','Panel sonunda bir Bakı brendinin 10 dəqiqəlik canlı analizi']]},
 cases:[
- {b:'Marlboro',y:'1924 → 1954',bg:'peach',p:'1920-lərdə “May kimi yumşaq” şüarı ilə qadın siqareti kimi satılırdı, bazar payı kiçik idi.',q:'Leo Burnett agentliyi brendi kovboy obrazı (“Marlboro Man”) ilə kişilərə yönəltdi. Məhsul demək olar dəyişmədi.',n:'Bir neçə ildə dünyanın ən çox satılan brendlərindən birinə çevrildi.',l:'Repozisiya: məhsul eyni qalır, məna dəyişir.'},
- {b:'Old Spice',y:'2010',bg:'sun',p:'Brend “babaların ətri” kimi görünürdü.',q:'“The Man Your Man Could Smell Like”: reklam kişilərə yox, onlar üçün duş geli alan qadınlara danışdı.',n:'Video viral oldu, satışlar kəskin artdı.',l:'Alıcı ilə istifadəçi fərqli ola bilər.'},
- {b:'Apple',y:'1997',bg:'sky',p:'Şirkət iflasa yaxın idi, kompüterlər texniki göstəricilərlə müqayisə olunurdu.',q:'“Think Different”: reklamda kompüter yox, dünyanı dəyişən insanlar göstərildi.',n:'Apple “yaradıcı insanların brendi” mövqeyinə qayıtdı.',l:'Texniki xüsusiyyət yox, kimlik sat.'},
- {b:'Red Bull',y:'2012',bg:'sky',p:'Enerji içkisi hər marketdə var, reklam bahadır.',q:'Stratos: Feliks Baumqartner stratosferdən tullandı, Red Bull bunu canlı yayımladı.',n:'Milyonlarla insan canlı izlədi, Red Bull özü media şirkətinə çevrildi.',l:'Reklam etmə, kontent yarat.'},
- {b:'Coca-Cola',y:'2011',bg:'peach',p:'Gənclər brendlə şəxsi bağ hiss etmirdi.',q:'“Share a Coke”: butulkada loqo yerinə adlar yazıldı (ilk dəfə Avstraliyada).',n:'İnsanlar öz adını axtardı, şəkil çəkib paylaşdı, kampaniya onlarla ölkəyə yayıldı.',l:'Personalizasiya + istifadəçi kontenti.'},
- {b:'Nike',y:'1988',bg:'lime-soft',p:'İdman ayaqqabısı bazarında rəqabət güclü idi.',q:'“Just Do It”: peşəkar atletdən adi insana qədər hər kəsə “başla” mesajı.',n:'Şüar onilliklərdir brendin mərkəzindədir.',l:'Məhsul yox, düşüncə və icma sat.'},
- {b:'Dove',y:'2004',bg:'violet-soft',p:'Gözəllik reklamları əlçatmaz ideal göstərirdi.',q:'“Real Beauty”: reklamda müxtəlif yaş və bədən ölçüsündə real qadınlar.',n:'Kampaniya iki onillikdir brendin kimliyidir.',l:'Bir dəyər uğrunda dayanmaq.'},
- {b:'De Beers',y:'1947',bg:'sun',p:'Almaz nişan üçün vacib sayılmırdı.',q:'“A Diamond Is Forever”: almazı əbədi sevginin simvolu kimi təqdim etdi.',n:'Almaz nişan üzüyü bir çox ölkədə ənənəyə çevrildi.',l:'Ehtiyac və ənənə yaratmaq.'},
- {b:'Liquid Death',y:'2019',bg:'lime-soft',p:'Su ən darıxdırıcı kateqoriyadır, hamı “təmiz, təbii” deyir.',q:'Suyu pivə qutusunda, heavy-metal dili ilə sundu: “Murder your thirst”.',n:'Ən çox danışılan içki brendlərindən birinə çevrildi.',l:'Hamı eyni danışırsa, kateqoriyanı qır.'},
- {b:'Duolingo',y:'2021',bg:'sky',p:'Dil tətbiqi “darıxdırıcı dərs” kimi görünürdü.',q:'Yaşıl bayquş personajı TikTok-da trendlərlə zarafat edən, bir az “dəli” obraza çevrildi.',n:'Hesab milyonlarla izləyici topladı, brend gənclər arasında danışılır.',l:'SMM-də brend personajı və cəsarətli ton.'}],
+ {b:'Marlboro',img:'img/d01/case-marlboro.webp',y:'1924 → 1954',bg:'peach',p:'1920-lərdə “May kimi yumşaq” şüarı ilə qadın siqareti kimi satılırdı, bazar payı kiçik idi.',q:'Leo Burnett agentliyi brendi kovboy obrazı (“Marlboro Man”) ilə kişilərə yönəltdi. Məhsul demək olar dəyişmədi. Marketinq rəvayətinə görə, brend yeni şəhərə girəndə küçələrə __boş qutular__ atılırdı ki, insanlar “hamı artıq bunu çəkir” düşünsün. Bu hissə rəsmi sənədlə təsdiqlənmir, sosial sübutu müzakirə etmək üçün nümunədir.',n:'Bir neçə ildə dünyanın ən çox satılan brendlərindən birinə çevrildi.',l:'Repozisiya: məhsul eyni qalır, məna dəyişir. Sosial sübut seçimi sürətləndirir.'},
+ {b:'Old Spice',img:'img/d01/case-oldspice.webp',y:'2010',bg:'sun',p:'Brend “babaların ətri” kimi görünürdü.',q:'“The Man Your Man Could Smell Like”: reklam kişilərə yox, onlar üçün duş geli alan qadınlara danışdı.',n:'Video viral oldu, satışlar kəskin artdı.',l:'Alıcı ilə istifadəçi fərqli ola bilər.'},
+ {b:'Apple',img:'img/d01/case-apple.webp',y:'1997',bg:'sky',p:'Şirkət iflasa yaxın idi, kompüterlər texniki göstəricilərlə müqayisə olunurdu.',q:'“Think Different”: reklamda kompüter yox, dünyanı dəyişən insanlar göstərildi.',n:'Apple “yaradıcı insanların brendi” mövqeyinə qayıtdı.',l:'Texniki xüsusiyyət yox, kimlik sat.'},
+ {b:'Red Bull',img:'img/d01/case-redbull.webp',y:'2012',bg:'sky',p:'Enerji içkisi hər marketdə var, reklam bahadır.',q:'Stratos: Feliks Baumqartner stratosferdən tullandı, Red Bull bunu canlı yayımladı.',n:'Milyonlarla insan canlı izlədi, Red Bull özü media şirkətinə çevrildi.',l:'Reklam etmə, kontent yarat.'},
+ {b:'Nike',img:'img/d01/case-nike.webp',y:'1988',bg:'lime-soft',p:'İdman ayaqqabısı bazarında rəqabət güclü idi.',q:'“Just Do It”: peşəkar atletdən adi insana qədər hər kəsə “başla” mesajı.',n:'Şüar onilliklərdir brendin mərkəzindədir.',l:'Məhsul yox, düşüncə və icma sat.'},
+ {b:'De Beers',img:'img/d01/case-debeers.webp',y:'1947',bg:'sun',p:'Almaz nişan üçün vacib sayılmırdı.',q:'“A Diamond Is Forever”: almazı əbədi sevginin simvolu kimi təqdim etdi.',n:'Almaz nişan üzüyü bir çox ölkədə ənənəyə çevrildi.',l:'Ehtiyac və ənənə yaratmaq.'},
+ {b:'Liquid Death',img:'img/d01/case-liquiddeath.webp',y:'2019',bg:'lime-soft',p:'Su ən darıxdırıcı kateqoriyadır, hamı “təmiz, təbii” deyir.',q:'Suyu pivə qutusunda, heavy-metal dili ilə sundu: “Murder your thirst”.',n:'Ən çox danışılan içki brendlərindən birinə çevrildi.',l:'Hamı eyni danışırsa, kateqoriyanı qır.'},
+ {b:'Duolingo',img:'img/d01/case-duolingo.webp',y:'2021',bg:'sky',p:'Dil tətbiqi “darıxdırıcı dərs” kimi görünürdü.',q:'Yaşıl bayquş personajı TikTok-da trendlərlə zarafat edən, bir az “dəli” obraza çevrildi.',n:'Hesab milyonlarla izləyici topladı, brend gənclər arasında danışılır.',l:'SMM-də brend personajı və cəsarətli ton.'}],
 lessons:{
 d01:{num:'01',title:'Marketinq və rəqəmsal marketinq',accent:'biz niyə alırıq?',
  lead:'Marketinqi reklamdan ayırırıq, insanların niyə aldığını dünya brendlərinin strategiyaları ilə görürük və rəqəmsal marketinqin xəritəsini qururuq.',
- meta:['120 dəqiqə','8 oyun','Portfolio #1'],s1:'10 dünya keysi',s2:'Portfolio #1',
+ meta:['120 dəqiqə','8 oyun','Portfolio #1'],s1:'8 dünya keysi',s2:'Portfolio #1',
  blocks:[
   {id:'b1',t:'Fərq parçadadır, yoxsa başımızda?',sub:'Açılış oyunu · 5 dəqiqə',c:[
    {k:'slide',src:'img/d01/b1-ferq.webp',alt:'Eyni parçadan iki futbolka: 8 ₼ və 250 ₼'},
@@ -1071,12 +1073,11 @@ d01:{num:'01',title:'Marketinq və rəqəmsal marketinq',accent:'biz niyə alır
    {k:'sort',id:'s-bias',title:'Hansı beyin tələsidir?',how:'Postu oxu və hansı qısa yoldan istifadə etdiyini tap.',cats:['Lövbər','Decoy','İtki qorxusu','Kıtlıq','Sosial sübut'],items:[
      ['“Bu ay 2 300 nəfər bizdən sifariş verdi.”',4,''],['“Kursda son 3 yer qaldı.”',3,''],['“Kiçik qəhvə 3 ₼, orta 5 ₼, böyük 5,5 ₼.”',1,'Orta stəkan böyüyü sərfəli göstərmək üçündür.'],['“Qiymət 300 ₼ idi, bu gün 149 ₼.”',0,''],['“Bu gün almasan, hədiyyəni itirirsən.”',2,'']]},
    {k:'feature',tone:'',char:'ilham',tag:'Etika xətti',title:'İnandırmaq, yoxsa manipulyasiya?',paras:['İnandırmaq həqiqəti güclü göstərməkdir. Manipulyasiya yalan kıtlıq, saxta rəy və saxta endirimdir. Birincisi brend qurur, ikincisi brendi öldürür.']}]},
-  {id:'b6',t:'Dünya strategiyaları',sub:'10 brend, 10 dərs',c:[
+  {id:'b6',t:'Dünya strategiyaları',sub:'8 brend, 8 dərs',c:[
    {k:'cases'},
-   {k:'match',id:'m-case',title:'Keysi tap',how:'Şüarı və ya hərəkəti seç, hansı brendə aid olduğunu tap.',pairs:[['“Think Different”','Apple'],['“Just Do It”','Nike'],['“Share a Coke”','Coca-Cola'],['“A Diamond Is Forever”','De Beers'],['“Murder your thirst”','Liquid Death'],['Stratosferdən tullanış','Red Bull']]},
    {k:'note',text:'Qeyd: tütün reklamı bu gün Azərbaycanda və əksər ölkələrdə qadağandır. Marlboro keysində məhsulu yox, repozisiya strategiyasını öyrənirik.'}]},
   {id:'b7',t:'Keyslərdən çıxan 6 strategiya',sub:'Öz brendin üçün bunlardan birini seçəcəksən',c:[
-   {k:'cards',cols:'g3',num:'chiptop',tone:'cycle',big:true,items:[{h:'Repozisiya',p:'Məhsul eyni, məna fərqli',x:'Marlboro',xl:'Keys'},{h:'Alıcını dəyiş',p:'İstifadəçi ilə alıcı fərqli ola bilər',x:'Old Spice',xl:'Keys'},{h:'Personalizasiya',p:'Müştərinin adı məhsulda',x:'Coca-Cola',xl:'Keys'},{h:'Kontent-media',p:'Reklam etmə, hekayə yarat',x:'Red Bull',xl:'Keys'},{h:'Dəyər mövqeyi',p:'Bir dəyər uğrunda dayan',x:'Dove, Nike',xl:'Keys'},{h:'Kateqoriyanı qır',p:'Hamı eyni danışırsa, tərsini et',x:'Liquid Death',xl:'Keys'}]},
+   {k:'cards',cols:'g3',num:'chiptop',tone:'cycle',big:true,items:[{h:'Repozisiya',p:'Məhsul eyni, məna fərqli',x:'Marlboro',xl:'Keys'},{h:'Alıcını dəyiş',p:'İstifadəçi ilə alıcı fərqli ola bilər',x:'Old Spice',xl:'Keys'},{h:'Personalizasiya',p:'Müştərinin adı məhsulda',x:'Nutella',xl:'Keys'},{h:'Kontent-media',p:'Reklam etmə, hekayə yarat',x:'Red Bull',xl:'Keys'},{h:'Dəyər mövqeyi',p:'Bir dəyər uğrunda dayan',x:'Nike',xl:'Keys'},{h:'Kateqoriyanı qır',p:'Hamı eyni danışırsa, tərsini et',x:'Liquid Death',xl:'Keys'}]},
    {k:'flip',title:'Strategiyanı tap',how:'Bakı ssenarisini oxu, cavabı düşün, sonra kartı aç.',items:[
      ['Uşaq paltarı mağazası reklamı uşaqlara yox, nənələrə yönəldir.','**Alıcını dəyiş.** İstifadəçi uşaqdır, alan nənə.'],
      ['Şirniyyat evi tortun üstünə müştərinin şəklini çap edir.','**Personalizasiya.**'],
@@ -1120,10 +1121,10 @@ d01:{num:'01',title:'Marketinq və rəqəmsal marketinq',accent:'biz niyə alır
   {q:'“Kiçik 3 ₼, orta 5 ₼, böyük 5,5 ₼” hansı beyin tələsidir?',o:['Kıtlıq','Aldadıcı seçim (decoy)','Sosial sübut'],a:1,w:'Orta stəkan böyüyü sərfəli göstərmək üçün qoyulub.'},
   {q:'“1 əsas + 2 dəstək” qaydası nə deməkdir?',o:['3 platformada eyni postu paylaşmaq','Əsas platformada güclənib 2 köməkçi kanal saxlamaq','Gündə 3 post'],a:1,w:'Fokus çoxluqdan güclüdür.'}],
  task:{out:"Brendbuk · Fəsil 1 · Brend kartı",goal:"Brendbukunun ilk səhifəsi: brendin “niyə alırlar?” sualına cavab verən 1 səhifəlik kart.",due:'Dərs 2-dən əvvəl',
-  A:[["🏷️", "Brendi seç", "Bakıdan sevdiyin bir brend götür."], ["💬", "Bir cümlə", "“Bu brend nə satır?” sualına 1 cümlə ilə cavab ver."], ["🧩", "Məhsul + Hiss + Dəyər", "Formulu bu brend üçün doldur."], ["🧠", "Alış səbəbləri", "7 səbəbdən hansıların işlədiyini qeyd et."], ["📚", "Keys", "10 keysdən birini seç və bu brendə uyğunlaşdır (5 cümlə)."], ["📱", "Platformalar", "1 əsas və 2 dəstək platforma seç."]],
+  A:[["🏷️", "Brendi seç", "Bakıdan sevdiyin bir brend götür."], ["💬", "Bir cümlə", "“Bu brend nə satır?” sualına 1 cümlə ilə cavab ver."], ["🧩", "Məhsul + Hiss + Dəyər", "Formulu bu brend üçün doldur."], ["🧠", "Alış səbəbləri", "7 səbəbdən hansıların işlədiyini qeyd et."], ["📚", "Keys", "8 keysdən birini seç və bu brendə uyğunlaşdır (5 cümlə)."], ["📱", "Platformalar", "1 əsas və 2 dəstək platforma seç."]],
   B:[["🏢", "Öz biznesin", "Bütün işi öz biznesin üzərində et."], ["🛠️", "Müştərinin “işi”", "Müştəri səni hansı iş üçün “işə götürür”? Yaz."], ["🧩", "Məhsul + Hiss + Dəyər", "Formulu öz biznesin üçün doldur."], ["💎", "Dəyər təklifi (USP)", "Formulla 1 cümlə yaz."], ["🚀", "Strategiya", "6 strategiyadan birini seç, 1 aylıq tətbiq ideyası yaz."], ["📱", "Platformalar", "1 əsas və 2 dəstək platforma, hazırkı vəziyyət."]],
   fmt:"1 səhifə, 4:5 (1080×1350), Canva. Brendbukunun 1-ci səhifəsi kimi saxla.",
-  ai:'Sən marketinq strateqisən. Mənim brendim: [ad, sahə, şəhər]. Müştəri bu brendi hansı “iş” üçün işə götürür? 7 alış səbəbindən hansıları işləyir? Marlboro, Old Spice, Coca-Cola, Red Bull, Dove, Liquid Death strategiyalarından hansı bu brendə uyğundur və necə tətbiq olunar? Cavabı cədvəl şəklində ver, Azərbaycan dilində, uydurma fakt yazma.'}},
+  ai:'Sən marketinq strateqisən. Mənim brendim: [ad, sahə, şəhər]. Müştəri bu brendi hansı “iş” üçün işə götürür? 7 alış səbəbindən hansıları işləyir? Marlboro, Old Spice, Apple, Red Bull, Nike, De Beers, Liquid Death, Duolingo strategiyalarından hansı bu brendə uyğundur və necə tətbiq olunar? Cavabı cədvəl şəklində ver, Azərbaycan dilində, uydurma fakt yazma.'}},
 d02:{num:'02',title:'Brend, hədəf kütlə və müştəri yolu',accent:'müştəri kimdir?',
  lead:'İnsan beyninin sosial mediada necə işlədiyini, hədəf kütləni necə tapdığımızı, brendin DNT-sini və müştərinin “Sifariş et” düyməsinə qədər yolunu öyrənirik.',
  meta:['120 dəqiqə','7 oyun','Portfolio #2'],s1:'Persona + müştəri yolu',s2:'Portfolio #2',
@@ -1250,16 +1251,14 @@ cases:[
  {b:'Old Spice',y:'2010',bg:'sun',p:'The brand looked like “grandpa’s cologne”.',q:'“The Man Your Man Could Smell Like”: the ad spoke not to men but to the women who buy body wash for them.',n:'The video went viral and sales rose sharply.',l:'The buyer and the user can be different people.'},
  {b:'Apple',y:'1997',bg:'sky',p:'The company was close to bankruptcy, and computers were compared on technical specs.',q:'“Think Different”: the ads showed people who changed the world, not computers.',n:'Apple returned to its position as “the brand of creative people”.',l:'Sell identity, not specs.'},
  {b:'Red Bull',y:'2012',bg:'sky',p:'Energy drinks are in every shop, and advertising is expensive.',q:'Stratos: Felix Baumgartner jumped from the stratosphere, and Red Bull streamed it live.',n:'Millions watched live, and Red Bull itself became a media company.',l:'Don’t advertise, create content.'},
- {b:'Coca-Cola',y:'2011',bg:'peach',p:'Young people felt no personal connection with the brand.',q:'“Share a Coke”: names replaced the logo on the bottles (first in Australia).',n:'People looked for their own name, took photos and shared them, and the campaign spread to dozens of countries.',l:'Personalization + user content.'},
  {b:'Nike',y:'1988',bg:'lime-soft',p:'Competition in the sports shoe market was tough.',q:'“Just Do It”: a “start now” message for everyone, from pro athletes to ordinary people.',n:'The slogan has been at the heart of the brand for decades.',l:'Sell a mindset and a community, not a product.'},
- {b:'Dove',y:'2004',bg:'violet-soft',p:'Beauty ads showed an unreachable ideal.',q:'“Real Beauty”: real women of different ages and body sizes in the ads.',n:'The campaign has been the brand’s identity for two decades.',l:'Stand for a value.'},
  {b:'De Beers',y:'1947',bg:'sun',p:'Diamonds were not considered essential for an engagement.',q:'“A Diamond Is Forever”: it presented the diamond as the symbol of eternal love.',n:'The diamond engagement ring became a tradition in many countries.',l:'Create a need and a tradition.'},
  {b:'Liquid Death',y:'2019',bg:'lime-soft',p:'Water is the most boring category, and everyone says “pure, natural”.',q:'It sold water in a beer can with heavy-metal language: “Murder your thirst”.',n:'It became one of the most talked-about drink brands.',l:'If everyone talks the same, break the category.'},
  {b:'Duolingo',y:'2021',bg:'sky',p:'The language app looked like a “boring lesson”.',q:'The green owl became a slightly “crazy” character joking with trends on TikTok.',n:'The account gathered millions of followers, and young people talk about the brand.',l:'A brand character and a bold tone in SMM.'}],
 lessons:{
 d01:{num:'01',title:'Marketing and digital marketing',accent:'why do we buy?',
  lead:'We separate marketing from advertising, see why people buy through the strategies of world brands, and build the map of digital marketing.',
- meta:['120 minutes','8 games','Portfolio #1'],s1:'10 world cases',s2:'Portfolio #1',
+ meta:['120 minutes','8 games','Portfolio #1'],s1:'8 world cases',s2:'Portfolio #1',
  blocks:[
   {id:'b1',t:'Is the difference in the fabric or in our heads?',sub:'Opening game · 5 minutes',c:[
    {k:'game'},
@@ -1291,12 +1290,11 @@ d01:{num:'01',title:'Marketing and digital marketing',accent:'why do we buy?',
    {k:'sort',id:'s-bias',title:'Which brain trap is it?',how:'Read the post and find which shortcut it uses.',cats:['Anchoring','Decoy','Loss aversion','Scarcity','Social proof'],items:[
      ['“2,300 people ordered from us this month.”',4,''],['“Only 3 spots left in the course.”',3,''],['“Small coffee 3 ₼, medium 5 ₼, large 5.5 ₼.”',1,'The medium cup is there to make the large look like a deal.'],['“It was 300 ₼, today 149 ₼.”',0,''],['“Don’t buy today and you lose the gift.”',2,'']]},
    {k:'feature',tone:'',char:'ilham',tag:'Ethics line',title:'Persuasion or manipulation?',paras:['Persuasion shows the truth in a strong way. Manipulation is fake scarcity, fake reviews and fake discounts. The first builds a brand, the second kills it.']}]},
-  {id:'b6',t:'World strategies',sub:'10 brands, 10 lessons',c:[
+  {id:'b6',t:'World strategies',sub:'8 brands, 8 lessons',c:[
    {k:'cases'},
-   {k:'match',id:'m-case',title:'Find the case',how:'Pick the slogan or move and find which brand it belongs to.',pairs:[['“Think Different”','Apple'],['“Just Do It”','Nike'],['“Share a Coke”','Coca-Cola'],['“A Diamond Is Forever”','De Beers'],['“Murder your thirst”','Liquid Death'],['A jump from the stratosphere','Red Bull']]},
    {k:'note',text:'Note: tobacco advertising is banned today in Azerbaijan and most countries. In the Marlboro case we study the repositioning strategy, not the product.'}]},
   {id:'b7',t:'6 strategies from the cases',sub:'You will pick one of them for your brand',c:[
-   {k:'cards',cols:'g3',num:'chiptop',tone:'cycle',big:true,items:[{h:'Repositioning',p:'Same product, different meaning',x:'Marlboro',xl:'Case'},{h:'Change the buyer',p:'The user and the buyer can differ',x:'Old Spice',xl:'Case'},{h:'Personalization',p:'The customer’s name on the product',x:'Coca-Cola',xl:'Case'},{h:'Content as media',p:'Don’t advertise, create a story',x:'Red Bull',xl:'Case'},{h:'Value stance',p:'Stand for one value',x:'Dove, Nike',xl:'Case'},{h:'Break the category',p:'If everyone talks the same, do the opposite',x:'Liquid Death',xl:'Case'}]},
+   {k:'cards',cols:'g3',num:'chiptop',tone:'cycle',big:true,items:[{h:'Repositioning',p:'Same product, different meaning',x:'Marlboro',xl:'Case'},{h:'Change the buyer',p:'The user and the buyer can differ',x:'Old Spice',xl:'Case'},{h:'Personalization',p:'The customer’s name on the product',x:'Nutella',xl:'Case'},{h:'Content as media',p:'Don’t advertise, create a story',x:'Red Bull',xl:'Case'},{h:'Value stance',p:'Stand for one value',x:'Nike',xl:'Case'},{h:'Break the category',p:'If everyone talks the same, do the opposite',x:'Liquid Death',xl:'Case'}]},
    {k:'flip',title:'Find the strategy',how:'Read the Baku scenario, think of the answer, then flip the card.',items:[
      ['A kids’ clothing shop aims its ads at grandmothers, not kids.','**Change the buyer.** The user is the child, the buyer is the grandmother.'],
      ['A bakery prints the customer’s photo on the cake.','**Personalization.**'],
@@ -1343,7 +1341,7 @@ d01:{num:'01',title:'Marketing and digital marketing',accent:'why do we buy?',
   A:[["🏷️", "Pick a brand", "Take a Baku brand you love."], ["💬", "One sentence", "Answer “What does this brand sell?” in 1 sentence."], ["🧩", "Product + Feeling + Value", "Fill in the formula for this brand."], ["🧠", "Reasons to buy", "Mark which of the 7 reasons work."], ["📚", "Case", "Pick one of the 10 cases and adapt it to this brand (5 sentences)."], ["📱", "Platforms", "Pick 1 main and 2 support platforms."]],
   B:[["🏢", "Your business", "Do all the work on your own business."], ["🛠️", "The customer’s “job”", "Which job does the customer “hire” you for? Write it."], ["🧩", "Product + Feeling + Value", "Fill in the formula for your business."], ["💎", "Value proposition (USP)", "Write 1 sentence with the formula."], ["🚀", "Strategy", "Pick 1 of the 6 strategies and write a 1-month idea."], ["📱", "Platforms", "1 main and 2 support platforms, and where you are now."]],
   fmt:"1 page, 4:5 (1080×1350), Canva. Keep it as page 1 of your brandbook.",
-  ai:'You are a marketing strategist. My brand: [name, industry, city]. What “job” does the customer hire this brand for? Which of the 7 buying reasons work? Which of the Marlboro, Old Spice, Coca-Cola, Red Bull, Dove and Liquid Death strategies fits this brand and how would it be applied? Give the answer as a table and don’t invent facts.'}},
+  ai:'You are a marketing strategist. My brand: [name, industry, city]. What “job” does the customer hire this brand for? Which of the 7 buying reasons work? Which of the Marlboro, Old Spice, Apple, Red Bull, Nike, De Beers, Liquid Death and Duolingo strategies fits this brand and how would it be applied? Give the answer as a table and don’t invent facts.'}},
 d02:{num:'02',title:'Brand, target audience and customer journey',accent:'who is the customer?',
  lead:'We learn how the human brain works on social media, how we find the target audience, the brand’s DNA and the customer’s path to the “Order now” button.',
  meta:['120 minutes','7 games','Portfolio #2'],s1:'Persona + customer journey',s2:'Portfolio #2',
@@ -1470,9 +1468,7 @@ cases:[
  {b:'Old Spice',y:'2010',bg:'sun',p:'Бренд воспринимался как «одеколон дедушки».',q:'«The Man Your Man Could Smell Like»: реклама говорила не с мужчинами, а с женщинами, которые покупают им гель для душа.',n:'Видео стало вирусным, продажи резко выросли.',l:'Покупатель и пользователь могут быть разными людьми.'},
  {b:'Apple',y:'1997',bg:'sky',p:'Компания была на грани банкротства, компьютеры сравнивали по техническим характеристикам.',q:'«Think Different»: в рекламе показали не компьютеры, а людей, изменивших мир.',n:'Apple вернулась к позиции «бренда творческих людей».',l:'Продавай идентичность, а не характеристики.'},
  {b:'Red Bull',y:'2012',bg:'sky',p:'Энергетики есть в каждом магазине, реклама дорогая.',q:'Stratos: Феликс Баумгартнер прыгнул из стратосферы, Red Bull показал это в прямом эфире.',n:'Миллионы смотрели в прямом эфире, а Red Bull сам стал медиакомпанией.',l:'Не рекламируй, создавай контент.'},
- {b:'Coca-Cola',y:'2011',bg:'peach',p:'Молодёжь не чувствовала личной связи с брендом.',q:'«Share a Coke»: на бутылках вместо логотипа написали имена (впервые в Австралии).',n:'Люди искали своё имя, фотографировали и делились, кампания разошлась по десяткам стран.',l:'Персонализация + пользовательский контент.'},
  {b:'Nike',y:'1988',bg:'lime-soft',p:'Конкуренция на рынке спортивной обуви была жёсткой.',q:'«Just Do It»: призыв «начни» для всех, от профессионалов до обычных людей.',n:'Слоган десятилетиями остаётся в центре бренда.',l:'Продавай мышление и сообщество, а не продукт.'},
- {b:'Dove',y:'2004',bg:'violet-soft',p:'Реклама красоты показывала недостижимый идеал.',q:'«Real Beauty»: в рекламе реальные женщины разного возраста и комплекции.',n:'Кампания уже два десятилетия — идентичность бренда.',l:'Стоять за одну ценность.'},
  {b:'De Beers',y:'1947',bg:'sun',p:'Бриллиант не считался обязательным для помолвки.',q:'«A Diamond Is Forever»: бриллиант представили как символ вечной любви.',n:'Кольцо с бриллиантом стало традицией во многих странах.',l:'Создать потребность и традицию.'},
  {b:'Liquid Death',y:'2019',bg:'lime-soft',p:'Вода — самая скучная категория, все говорят «чистая, натуральная».',q:'Воду продали в пивной банке на языке хеви-метала: «Murder your thirst».',n:'Один из самых обсуждаемых брендов напитков.',l:'Если все говорят одинаково, сломай категорию.'},
  {b:'Duolingo',y:'2021',bg:'sky',p:'Приложение для языков казалось «скучным уроком».',q:'Зелёная сова стала немного «безумным» персонажем, который шутит с трендами в TikTok.',n:'Аккаунт собрал миллионы подписчиков, о бренде говорит молодёжь.',l:'Персонаж бренда и смелый тон в SMM.'}],
@@ -1511,12 +1507,11 @@ d01:{num:'01',title:'Маркетинг и цифровой маркетинг',
    {k:'sort',id:'s-bias',title:'Какая это ловушка мозга?',how:'Прочитай пост и найди, какой короткий путь он использует.',cats:['Якорь','Приманка','Страх потери','Дефицит','Соц. доказательство'],items:[
      ['«В этом месяце у нас заказали 2 300 человек».',4,''],['«На курсе осталось 3 места».',3,''],['«Маленький кофе 3 ₼, средний 5 ₼, большой 5,5 ₼».',1,'Средний стакан нужен, чтобы большой казался выгодным.'],['«Было 300 ₼, сегодня 149 ₼».',0,''],['«Не купишь сегодня — потеряешь подарок».',2,'']]},
    {k:'feature',tone:'',char:'ilham',tag:'Линия этики',title:'Убеждение или манипуляция?',paras:['Убеждение — это сильно показать правду. Манипуляция — это фальшивый дефицит, фальшивые отзывы и фальшивые скидки. Первое строит бренд, второе его убивает.']}]},
-  {id:'b6',t:'Мировые стратегии',sub:'10 брендов, 10 уроков',c:[
+  {id:'b6',t:'Мировые стратегии',sub:'8 брендов, 8 уроков',c:[
    {k:'cases'},
-   {k:'match',id:'m-case',title:'Найди кейс',how:'Выбери слоган или ход и найди, какому бренду он принадлежит.',pairs:[['«Think Different»','Apple'],['«Just Do It»','Nike'],['«Share a Coke»','Coca-Cola'],['«A Diamond Is Forever»','De Beers'],['«Murder your thirst»','Liquid Death'],['Прыжок из стратосферы','Red Bull']]},
    {k:'note',text:'Примечание: реклама табака сегодня запрещена в Азербайджане и в большинстве стран. В кейсе Marlboro мы изучаем стратегию репозиционирования, а не продукт.'}]},
   {id:'b7',t:'6 стратегий из кейсов',sub:'Одну из них ты выберешь для своего бренда',c:[
-   {k:'cards',cols:'g3',num:'chiptop',tone:'cycle',big:true,items:[{h:'Репозиционирование',p:'Продукт тот же, смысл другой',x:'Marlboro',xl:'Кейс'},{h:'Смени покупателя',p:'Пользователь и покупатель могут различаться',x:'Old Spice',xl:'Кейс'},{h:'Персонализация',p:'Имя клиента на продукте',x:'Coca-Cola',xl:'Кейс'},{h:'Контент-медиа',p:'Не рекламируй, создай историю',x:'Red Bull',xl:'Кейс'},{h:'Ценностная позиция',p:'Стой за одну ценность',x:'Dove, Nike',xl:'Кейс'},{h:'Сломай категорию',p:'Если все говорят одинаково, сделай наоборот',x:'Liquid Death',xl:'Кейс'}]},
+   {k:'cards',cols:'g3',num:'chiptop',tone:'cycle',big:true,items:[{h:'Репозиционирование',p:'Продукт тот же, смысл другой',x:'Marlboro',xl:'Кейс'},{h:'Смени покупателя',p:'Пользователь и покупатель могут различаться',x:'Old Spice',xl:'Кейс'},{h:'Персонализация',p:'Имя клиента на продукте',x:'Nutella',xl:'Кейс'},{h:'Контент-медиа',p:'Не рекламируй, создай историю',x:'Red Bull',xl:'Кейс'},{h:'Ценностная позиция',p:'Стой за одну ценность',x:'Nike',xl:'Кейс'},{h:'Сломай категорию',p:'Если все говорят одинаково, сделай наоборот',x:'Liquid Death',xl:'Кейс'}]},
    {k:'flip',title:'Найди стратегию',how:'Прочитай бакинский сценарий, подумай над ответом, затем открой карточку.',items:[
      ['Магазин детской одежды направляет рекламу не на детей, а на бабушек.','**Смени покупателя.** Пользователь — ребёнок, покупатель — бабушка.'],
      ['Кондитерская печатает фото клиента на торте.','**Персонализация.**'],
@@ -1563,7 +1558,7 @@ d01:{num:'01',title:'Маркетинг и цифровой маркетинг',
   A:[["🏷️", "Выбери бренд", "Возьми любимый бакинский бренд."], ["💬", "Одно предложение", "Ответь одним предложением: «Что продаёт этот бренд?»"], ["🧩", "Продукт + Чувство + Ценность", "Заполни формулу для этого бренда."], ["🧠", "Причины покупки", "Отметь, какие из 7 причин работают."], ["📚", "Кейс", "Выбери 1 из 10 кейсов и адаптируй его к бренду (5 предложений)."], ["📱", "Платформы", "Выбери 1 основную и 2 вспомогательные платформы."]],
   B:[["🏢", "Свой бизнес", "Делай всю работу на своём бизнесе."], ["🛠️", "«Работа» клиента", "Для какой работы клиент тебя «нанимает»? Напиши."], ["🧩", "Продукт + Чувство + Ценность", "Заполни формулу для своего бизнеса."], ["💎", "Ценностное предложение (USP)", "Напиши 1 предложение по формуле."], ["🚀", "Стратегия", "Выбери 1 из 6 стратегий и напиши идею на месяц."], ["📱", "Платформы", "1 основная и 2 вспомогательные, текущее состояние."]],
   fmt:"1 страница, 4:5 (1080×1350), Canva. Сохрани как первую страницу брендбука.",
-  ai:'Ты маркетинговый стратег. Мой бренд: [название, сфера, город]. Для какой «работы» клиент нанимает этот бренд? Какие из 7 причин покупки работают? Какая из стратегий Marlboro, Old Spice, Coca-Cola, Red Bull, Dove, Liquid Death подходит этому бренду и как её применить? Дай ответ в виде таблицы на русском языке, не выдумывай факты.'}},
+  ai:'Ты маркетинговый стратег. Мой бренд: [название, сфера, город]. Для какой «работы» клиент нанимает этот бренд? Какие из 7 причин покупки работают? Какая из стратегий Marlboro, Old Spice, Apple, Red Bull, Nike, De Beers, Liquid Death, Duolingo подходит этому бренду и как её применить? Дай ответ в виде таблицы на русском языке, не выдумывай факты.'}},
 d02:{num:'02',title:'Бренд, целевая аудитория и путь клиента',accent:'кто клиент?',
  lead:'Изучаем, как мозг человека работает в соцсетях, как найти целевую аудиторию, ДНК бренда и путь клиента до кнопки «Заказать».',
  meta:['120 минут','7 игр','Портфолио #2'],s1:'Персона + путь клиента',s2:'Портфолио #2',
@@ -3909,7 +3904,7 @@ function comp(c){
   case 'prompt': return `<div class="card deep"><div class="row-card"><div class="hopper">${bust('ai',90)}</div><div style="flex:1"><span class="tag">${esc(c.tag)}</span>
       <p class="mono" style="margin-top:10px" id="pr-${c.id}">${esc(c.text)}</p>
       <button type="button" class="btn" style="margin-top:12px" data-copy="pr-${c.id}">${esc(U('copyPrompt'))}</button></div></div></div>`;
-  case 'cases': return `<div class="cases">${C.cases.map((x,i)=>caseCard(x,i)).join('')}</div>`;
+  case 'cases': return `<div class="cases${C.cases.some(x=>x.img)?' has-img':''}">${C.cases.map((x,i)=>caseCard(x,i)).join('')}</div>`;
   case 'sort': return `<div class="card game-card" data-sort="${c.id}"><div class="game-head"><span class="tag v">${esc(U('game'))}</span><h3>${esc(c.title)}</h3><p>${esc(c.how)}</p><span class="score" data-sc></span></div>
       <div class="sort-list">${c.items.map((it,i)=>`<div class="sort-item" data-i="${i}" data-a="${it[1]}"><p>${md(it[0])}</p><div class="sort-btns">${c.cats.map((ct,j)=>`<button type="button" data-j="${j}">${esc(ct)}</button>`).join('')}</div><p class="why" hidden>${md(it[2]||'')}</p></div>`).join('')}</div></div>`;
   case 'match': return `<div class="card game-card" data-match="${c.id}"><div class="game-head"><span class="tag v">${esc(U('game'))}</span><h3>${esc(c.title)}</h3><p>${esc(c.how)}</p><span class="score" data-sc></span></div>
@@ -4052,7 +4047,7 @@ function caseCard(x,i){
   const step=(ic,k,t,n)=>`<div class="cc-step"><span class="cc-ic">${icon(ic,n)}</span><div><small>${lab(k)}</small><p>${md(t)}</p></div></div>`;
   return `<article class="card case cc" style="--cbg:var(--${x.bg})">
     <header class="cc-head">${logo(x.b)}<div class="cc-t"><h3 class="brand">${esc(x.b)}</h3><span class="cc-yr">${esc(x.y)}</span></div><span class="cc-no">${String(i+1).padStart(2,'0')}</span></header>
-    <div class="cc-body">${step('question','cProblem',x.p,4)}${step('bulb','cDecision',x.q,2)}${step('chart','cResult',x.n,0)}</div>
+    ${x.img?`<img class="cc-img" src="${x.img}" alt="${esc(x.b)}" loading="lazy" width="1344" height="756">`:''}<div class="cc-body">${step('question','cProblem',x.p,4)}${step('bulb','cDecision',x.q,2)}${step('chart','cResult',x.n,0)}</div>
     <div class="cc-lesson"><span class="cc-star">${icon('star',2)}</span><div><small>${lab('cLesson')}</small><b>${md(x.l)}</b></div></div></article>`;
 }
 
