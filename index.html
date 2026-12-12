@@ -179,6 +179,21 @@ h1 .mark,h2 .mark{color:var(--neon-fg);text-shadow:var(--neon-glow);animation:ne
 .slide-fig{margin:0 0 18px;border:2.5px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:6px 6px 0 var(--shadow-c)}
 .slide-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .slide-fig figcaption{padding:12px 18px;font-size:15px;color:var(--fg-2);border-top:2px solid var(--grey)}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:18px}
+.tcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.tcard>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:2.5px solid var(--line)}
+.tc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tc-top{display:flex;align-items:center;gap:10px}
+.tcard h3{font-size:21px}
+.tc-topic{color:var(--fg-2);font-size:15px}
+.tc-steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
+.tc-lv{display:grid;gap:8px}
+.tc-lv>div{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.tc-lv .lvA{background:var(--lime-soft)}.tc-lv .lvB{background:var(--violet-soft)}
+.tc-lv b{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.tc-out{font-size:14px;background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.tc-ck{margin-top:auto}.tc-ck label{display:flex;gap:8px;align-items:center;font-weight:800;cursor:pointer}
+.tc-ck label.done{color:var(--ok)}
 .takeaway{display:flex;gap:12px;align-items:center;background:var(--lime);color:var(--on-accent);border:2.5px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:800;font-size:17px;box-shadow:var(--shadow-sm)}
 .takeaway::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:#061027 radial-gradient(circle,#9CFF00 30%,transparent 32%)}
 .quote{font-family:var(--f-accent);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
@@ -1134,7 +1149,13 @@ d01:{num:'01',title:'Marketinq və rəqəmsal marketinq',accent:'biz niyə alır
   {q:'“Kiçik 3 ₼, orta 5 ₼, böyük 5,5 ₼” hansı beyin tələsidir?',o:['Kıtlıq','Aldadıcı seçim (decoy)','Sosial sübut'],a:1,w:'Orta stəkan böyüyü sərfəli göstərmək üçün qoyulub.'},
   {q:'“1 əsas + 2 dəstək” qaydası nə deməkdir?',o:['3 platformada eyni postu paylaşmaq','Əsas platformada güclənib 2 köməkçi kanal saxlamaq','Gündə 3 post'],a:1,w:'Fokus çoxluqdan güclüdür.'}],
  task:{out:"Brendbuk · Fəsil 1 · Brend kartı",goal:"Brendbukunun ilk səhifəsi: brendin “niyə alırlar?” sualına cavab verən 1 səhifəlik kart.",due:'Dərs 2-dən əvvəl',
-  A:[["🏷️", "Brendi seç", "Bakıdan sevdiyin bir brend götür."], ["💬", "Bir cümlə", "“Bu brend nə satır?” sualına 1 cümlə ilə cavab ver."], ["🧩", "Məhsul + Hiss + Dəyər", "Formulu bu brend üçün doldur."], ["🧠", "Alış səbəbləri", "7 səbəbdən hansıların işlədiyini qeyd et."], ["📚", "Keys", "8 keysdən birini seç və bu brendə uyğunlaşdır (5 cümlə)."], ["📱", "Platformalar", "1 əsas və 2 dəstək platforma seç."]],
+  cards:[
+   {img:'img/d01/task-1.webp',h:'Məhsulu tap',topic:'Araşdırma: bir brend və onun bir məhsulu.',steps:['Bir brend və onun **bir konkret məhsulunu** seç.','Brendin Instagram-ına, saytına və Google rəylərinə bax.','“Bu brend əslində nə satır?” sualına **1 cümlə** ilə cavab yaz.'],A:'Bakıdan sevdiyin bir brend götür (kafe, geyim, salon, kurs).',B:'Öz biznesinin ən çox satılan məhsulunu və ya xidmətini götür.',out:'1 cümlə: “Bu brend ... satır.”'},
+   {img:'img/d01/task-2.webp',h:'Alış səbəbini tap',topic:'Biz bunu niyə alırıq?',steps:['7 alış səbəbindən bu məhsul üçün işləyən **2–3 səbəbi** seç.','**Məhsul + Hiss + Dəyər** formulunu doldur.','Ən azı 3 nəfərdən soruş: “Bunu niyə alırsan?” Cavabları qeyd et.'],A:'Dostlarından, ailəndən və ya şərhlərdən soruş.',B:'Son 10 müştərinin DM-lərini və rəylərini oxu, səbəbləri oradan çıxar.',out:'Formula + 3 real cavab.'},
+   {img:'img/d01/task-3.webp',h:'Case-i uyğunlaşdır',topic:'8 dünya case-indən birini bu brendə tətbiq et.',steps:['1-ci cümlə: hansı case-i seçdin (məs. Old Spice).','2-ci cümlə: o brend orada nə etdi?','3-cü cümlə: sənin brendinin problemi nədir?','4-cü cümlə: eyni strategiyanı necə tətbiq edərdin? Konkret post və ya kampaniya ideyası yaz.','5-ci cümlə: nəticəni hansı metriklə ölçərsən (Reach, ER%, CPL...)?'],A:'Seçdiyin Bakı brendi üçün 5 cümlə yaz.',B:'5 cümlədən sonra 1 aylıq kiçik tətbiq planı əlavə et: hansı həftə nə edəcəksən.',out:'5 cümləlik strategiya mətni.'},
+   {img:'img/d01/task-4.webp',h:'Platformaları araşdır',topic:'Müştəri harada: Instagram, yoxsa TikTok?',steps:['Brendin Instagram və TikTok hesablarına gir. TikTok-da yoxdursa, bunu da qeyd et.','Hər birində bax: neçə izləyici var, nə paylaşırlar, hansı post daha çox reaksiya alıb?','Eyni sahədən **2 rəqibin** hesablarına da bax.','**1 əsas + 2 dəstək** platforma seç və səbəbini 2 cümlə ilə yaz.'],A:'Seçdiyin brend və onun 2 rəqibi üçün et.',B:'Öz hesablarının bugünkü vəziyyətini yaz və 2 rəqiblə müqayisə et.',out:'Kiçik müqayisə cədvəli + platforma seçimi.'},
+   {img:'img/d01/task-5.webp',h:'Reklam kolleksiyası',topic:'Instagram-da bəyəndiyin reklamları topla.',steps:['Instagram-da diqqətini çəkən **5 reklamı** “Yadda saxla” (save) et.','Onları ayrıca **“Reklamlar”** adlı kolleksiyaya yığ.','Hər biri üçün qeyd yaz: hansı brend, ilk 3 saniyədə nə diqqətini çəkdi, hansı alış səbəbinə toxunur, hansı strategiyadır.'],A:'İstənilən sahədən bəyəndiyin 5 reklam.',B:'Öz sahəndən 5 reklam və hər birindən öz biznesin üçün nəyi götürərdin.',out:'5 reklam + 5 qısa qeyd.'}],
+    A:[["🏷️", "Brendi seç", "Bakıdan sevdiyin bir brend götür."], ["💬", "Bir cümlə", "“Bu brend nə satır?” sualına 1 cümlə ilə cavab ver."], ["🧩", "Məhsul + Hiss + Dəyər", "Formulu bu brend üçün doldur."], ["🧠", "Alış səbəbləri", "7 səbəbdən hansıların işlədiyini qeyd et."], ["📚", "Keys", "8 keysdən birini seç və bu brendə uyğunlaşdır (5 cümlə)."], ["📱", "Platformalar", "1 əsas və 2 dəstək platforma seç."]],
   B:[["🏢", "Öz biznesin", "Bütün işi öz biznesin üzərində et."], ["🛠️", "Müştərinin “işi”", "Müştəri səni hansı iş üçün “işə götürür”? Yaz."], ["🧩", "Məhsul + Hiss + Dəyər", "Formulu öz biznesin üçün doldur."], ["💎", "Dəyər təklifi (USP)", "Formulla 1 cümlə yaz."], ["🚀", "Strategiya", "6 strategiyadan birini seç, 1 aylıq tətbiq ideyası yaz."], ["📱", "Platformalar", "1 əsas və 2 dəstək platforma, hazırkı vəziyyət."]],
   fmt:"1 səhifə, 4:5 (1080×1350), Canva. Brendbukunun 1-ci səhifəsi kimi saxla.",
   ai:'Sən marketinq strateqisən. Mənim brendim: [ad, sahə, şəhər]. Müştəri bu brendi hansı “iş” üçün işə götürür? 7 alış səbəbindən hansıları işləyir? Marlboro, Old Spice, Apple, Red Bull, Nike, De Beers, Liquid Death, Duolingo strategiyalarından hansı bu brendə uyğundur və necə tətbiq olunar? Cavabı cədvəl şəklində ver, Azərbaycan dilində, uydurma fakt yazma.'}},
@@ -4272,7 +4293,15 @@ function taskSection(id){
       <div class="due">${esc(U('deadline'))}<b>${esc(T.due)}</b></div>
     </div>
     <div class="bb-strip"><b class="bb-t">📘 ${esc(U('bbTitle'))}</b>${U('bbNames').map((n,i)=>{const c=i+1,cur=+L.num;return `<span class="bb-ch ${c<cur?'done':c===cur?'cur':''}"><i>${c<cur?'✓':c}</i>${esc(n)}</span>`}).join('')}</div>
-    <div class="task">
+    ${T.cards?`<div class="tcards">${T.cards.map((c,i)=>{const k='c'+i,on=S.task&&S.task[id]&&S.task[id][k];return `<article class="card tcard">
+      <img src="${c.img}" alt="" loading="lazy" width="1152" height="864">
+      <div class="tc-b"><div class="tc-top"><span class="num-chip">${String(i+1).padStart(2,'0')}</span><span class="tag v">Mövzu</span></div>
+        <h3>${esc(c.h)}</h3><p class="tc-topic">${md(c.topic)}</p>
+        <ol class="tc-steps">${c.steps.map(x=>`<li>${md(x)}</li>`).join('')}</ol>
+        <div class="tc-lv"><div class="lvA"><b>A · Başlanğıc</b><p>${md(c.A)}</p></div><div class="lvB"><b>B · Biznes sahibi</b><p>${md(c.B)}</p></div></div>
+        <div class="tc-out"><b>Nəticə:</b> ${md(c.out)}</div>
+        <div class="tc-ck"><label class="${on?'done':''}"><input type="checkbox" data-task="${id}:${k}" ${on?'checked':''}> <span>Hazırdır</span></label></div></div></article>`}).join('')}</div>`:''}
+    <div class="task"${T.cards?' style="display:none"':''}>
       ${['A','B'].map(lv=>`<div class="card ${lv==='A'?'lime':'vio'} lvl"><h3><span class="num-chip">${lv}</span>${esc(lv==='A'?U('lvlA'):U('lvlB'))}</h3><p>${esc(lv==='A'?U('lvlAh'):U('lvlBh'))}</p>
         <div class="checks tk">${T[lv].map((t,i)=>{const k=lv+i,on=S.task&&S.task[id]&&S.task[id][k];return Array.isArray(t)?`<label class="${on?'done':''}"><input type="checkbox" data-task="${id}:${k}" ${on?'checked':''}><span class="tk-e" aria-hidden="true">${t[0]}</span><span class="tk-x"><b>${esc(t[1])}</b><small>${md(t[2])}</small></span></label>`:`<label><input type="checkbox" data-task="${id}:${k}" ${on?'checked':''}> <span>${md(t)}</span></label>`}).join('')}</div></div>`).join('')}
     </div>
@@ -4329,7 +4358,7 @@ function vTasks(){
     <div style="position:relative;z-index:1"><span class="eyebrow">${esc(U('myTasks'))}</span><h1 style="margin-top:14px">${md(U('tasksTitle'))}</h1><p class="lead">${esc(U('tasksLead'))}</p></div>
     <div class="art" aria-hidden="true"><div class="arch" style="left:18%;top:10px;background:var(--violet)"><div class="hopper">${cast('student',118)}</div></div><span class="sticker" style="right:0;bottom:20px">A / B</span></div>
   </section>
-  <div class="task-list">${LIDS().map(id=>{const L=L_(id),tk=(S.task&&S.task[id])||{},n=Object.values(tk).filter(Boolean).length,pct=Math.min(100,Math.round(n/(L.task.A.length||6)*100));return `
+  <div class="task-list">${LIDS().map(id=>{const L=L_(id),tk=(S.task&&S.task[id])||{},n=Object.values(tk).filter(Boolean).length,pct=Math.min(100,Math.round(n/((L.task.cards||L.task.A).length||6)*100));return `
     <div class="card task-row"><span class="num-chip" style="width:52px;height:52px;font-size:18px">${L.num}</span>
       <div><small style="color:var(--violet);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px">${esc(U('lesson'))} ${L.num} · ${esc(L.task.due)}</small><h3>${esc(L.task.out)}</h3><p>${esc(L.task.goal)}</p>
         <div class="bar light" style="margin-top:10px;max-width:360px"><i style="width:${pct}%"></i></div></div>
