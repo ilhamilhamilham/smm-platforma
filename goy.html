@@ -977,6 +977,48 @@ html.pres-on{overflow:hidden}
 .how-li{display:flex!important;align-items:center;gap:12px;list-style:none}
 .how-li::before{display:none!important}
 .how-li .zic{width:42px;height:42px;border-radius:10px}
+/* ui-v2 */
+.h42{grid-template-columns:1.1fr .9fr;gap:26px}
+.h42-txt h1 .mark{text-shadow:none!important;animation:none!important}
+.h42-steps{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.h42-steps li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface)}
+.h42-steps .zic{width:40px;height:40px;flex:none}
+.h42-steps b{display:block;font-size:15px;line-height:1.2;color:var(--fg)}
+.h42-steps span{display:block;font-size:12.5px;line-height:1.35;color:var(--fg-2);margin-top:2px}
+.h42-cont{background:linear-gradient(135deg,#7045FF 0%,#5230E0 100%)!important;color:#fff!important;border-color:#3B22B0!important;padding:24px 24px 0 26px;align-items:stretch;min-height:200px}
+.h42-cont .k42{color:#E6FFB8!important}
+.h42-ct{display:flex;flex-direction:column;gap:6px;padding-bottom:24px}
+.h42-cont h3{font-size:28px;line-height:1.1;margin:4px 0 0;color:#fff}
+.h42-meta{display:inline-flex;align-self:flex-start;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px}
+.h42-cont .btn{margin-top:12px;align-self:flex-start;background:#9CFF00!important;color:#061027!important;border-color:#061027!important;font-size:16px;padding:12px 20px}
+.h42-art{align-self:flex-end;margin:0 -6px 0 0;filter:drop-shadow(0 10px 18px rgba(6,16,39,.35))}
+.h42-prog{display:flex!important;flex-direction:column;align-items:stretch!important;gap:12px;background:var(--surface)!important;padding:20px 24px}
+.h42-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.h42-stats>div{display:flex;flex-direction:column;gap:2px}
+.h42-stats>div+div{border-left:1.5px solid var(--line);padding-left:14px}
+.h42-stats b{font-size:28px;font-weight:800;line-height:1;color:var(--fg);letter-spacing:-.02em}
+.h42-stats small{font-size:15px;color:var(--fg-2);font-weight:700}
+.h42-stats span{font-size:13px;color:var(--fg-2);font-weight:600}
+.h42-bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.h42-bar i{display:block;height:100%;min-width:6px;border-radius:99px;background:linear-gradient(90deg,#7045FF,#9CFF00)}
+.h42-cont .h42-bar{background:rgba(255,255,255,.22);margin-top:4px}
+@media (max-width:980px){.h42{grid-template-columns:1fr}}
+@media (max-width:640px){.h42-steps{grid-template-columns:1fr}.h42-cont h3{font-size:22px}.h42-art{display:none}.h42-cont{padding-right:24px}}
+.sys-t{padding:0;overflow:hidden}
+.sys-tr{display:grid;grid-template-columns:236px 1fr 1fr;align-items:stretch;border-top:1.5px solid var(--line)}
+.sys-th{border-top:0;background:var(--surface)}
+.sys-th span{padding:14px 22px 10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.sys-th span+span{border-left:1.5px solid var(--line)}
+.sys-lab{display:flex;align-items:center;gap:12px;padding:16px 20px}
+.sys-lab .zic{width:44px;height:44px;flex:none}
+.sys-lab b{font-size:17px;line-height:1.2;color:var(--fg)}
+.sys-tr.tone-lime .sys-lab{background:var(--lime-soft)}.sys-tr.tone-vio .sys-lab{background:var(--violet-soft)}.sys-tr.tone-peach .sys-lab{background:var(--peach)}.sys-tr.tone-sky .sys-lab{background:var(--sky)}.sys-tr.tone-sun .sys-lab{background:var(--sun)}
+.sys-c{padding:16px 22px;border-left:1.5px solid var(--line);background:var(--surface);display:flex;align-items:center;font-size:15.5px;line-height:1.5;color:var(--fg)}
+.sys-c p{margin:0;color:var(--fg)}
+.sys-c.wide{grid-column:2/4}
+.sys-c .sys-pills{display:flex;flex-wrap:wrap;gap:6px}
+.sys-c .sys-pills span{border:1.5px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:700;background:var(--bg);color:var(--fg)}
+@media (max-width:760px){.sys-th{display:none}.sys-tr{grid-template-columns:1fr}.sys-c{border-left:0;border-top:1.5px solid var(--line);flex-direction:column;align-items:flex-start;gap:6px}.sys-c[data-k]::before{content:attr(data-k);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}.sys-c.wide{grid-column:auto}}
 </style>
 <div class="topbar" id="topbar"></div><div class="app"><aside class="side" id="side"></aside><main class="main" id="view"></main></div>
 <script>
@@ -4158,9 +4200,9 @@ function utilHTML(cur){
 
 /* ================= views ================= */
 /* ---------- v42: top navigation + dashboard home (layout from the mockup, v41 colours) ---------- */
-const H42={az:{title:'Öyrən. **Sına.** Yarat.',syl:'Sillabus',cont:'Davam et',contBtn:'Dərsə davam et',startBtn:'Dərsə başla',prog:'Kurs irəliləyişi',done:'{a}/{b} dərs tamamlandı',m1sub:'Strategiyadan nəticəyə: SMM və süni intellektlə praktiki bacarıqlar.',m2sub:'Telefonla peşəkar çəkiliş, montaj və AI ilə video.',pfsub:'Hər tapşırıq portfoliona bir iş əlavə edir.',all:'Hamısı tamamlandı',lesson:'Dərs'},
- en:{title:'Learn. **Test.** Create.',syl:'Syllabus',cont:'Continue',contBtn:'Continue lesson',startBtn:'Start lesson',prog:'Course progress',done:'{a}/{b} lessons completed',m1sub:'From strategy to results: practical skills with SMM and AI.',m2sub:'Professional shooting, editing and AI video on your phone.',pfsub:'Every task adds one piece to your portfolio.',all:'All done',lesson:'Lesson'},
- ru:{title:'Учись. **Пробуй.** Создавай.',syl:'Программа',cont:'Продолжить',contBtn:'Продолжить урок',startBtn:'Начать урок',prog:'Прогресс курса',done:'Пройдено уроков: {a}/{b}',m1sub:'От стратегии к результату: практические навыки SMM и ИИ.',m2sub:'Профессиональная съёмка, монтаж и ИИ-видео на телефон.',pfsub:'Каждое задание добавляет работу в портфолио.',all:'Всё пройдено',lesson:'Урок'}};
+const H42={az:{here:'Buradan başla',sL:'dərs',sP:'portfolio işi',sC:'kurs',steps:[['Öyrən','Slayd, nümunə və qısa izah'],['Sına','Oyun, mini test, AI ilə məşq'],['Yarat','Tapşırıq portfoliona real iş olur']],title:'Öyrən. **Sına.** Yarat.',syl:'Sillabus',cont:'Davam et',contBtn:'Dərsə davam et',startBtn:'Dərsə başla',prog:'Kurs irəliləyişi',done:'{a}/{b} dərs tamamlandı',m1sub:'Strategiyadan nəticəyə: SMM və süni intellektlə praktiki bacarıqlar.',m2sub:'Telefonla peşəkar çəkiliş, montaj və AI ilə video.',pfsub:'Hər tapşırıq portfoliona bir iş əlavə edir.',all:'Hamısı tamamlandı',lesson:'Dərs'},
+ en:{here:'Start here',sL:'lessons',sP:'portfolio pieces',sC:'course',steps:[['Learn','Slides, examples, short explanations'],['Test','Games, mini quizzes, AI practice'],['Create','Each task becomes a real portfolio piece']],title:'Learn. **Test.** Create.',syl:'Syllabus',cont:'Continue',contBtn:'Continue lesson',startBtn:'Start lesson',prog:'Course progress',done:'{a}/{b} lessons completed',m1sub:'From strategy to results: practical skills with SMM and AI.',m2sub:'Professional shooting, editing and AI video on your phone.',pfsub:'Every task adds one piece to your portfolio.',all:'All done',lesson:'Lesson'},
+ ru:{here:'Начни здесь',sL:'уроков',sP:'работ в портфолио',sC:'курс',steps:[['Учись','Слайды, примеры, короткие объяснения'],['Пробуй','Игры, мини-тесты, практика с ИИ'],['Создавай','Каждое задание — работа в портфолио']],title:'Учись. **Пробуй.** Создавай.',syl:'Программа',cont:'Продолжить',contBtn:'Продолжить урок',startBtn:'Начать урок',prog:'Прогресс курса',done:'Пройдено уроков: {a}/{b}',m1sub:'От стратегии к результату: практические навыки SMM и ИИ.',m2sub:'Профессиональная съёмка, монтаж и ИИ-видео на телефон.',pfsub:'Каждое задание добавляет работу в портфолио.',all:'Всё пройдено',lesson:'Урок'}};
 const HT=k=>(H42[LANG]||H42.az)[k];
 const NI={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',syl:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',tasks:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',pf:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',gl:'<path d="M4 18l4.5-12L13 18M5.8 14h5.4"/><path d="M15 11.5c.6-1 1.6-1.5 2.8-1.5 1.6 0 2.7 1 2.7 2.6V18M20.5 15.2c-1-.6-5.2-.8-5.2 1.3 0 2 3.9 1.9 5.2-.2"/>'};
 const ni=n=>`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true">${NI[n]}</svg>`;
@@ -4205,10 +4247,13 @@ function vHome(){
       <span class="eyebrow">${esc(U('academy'))}</span>
       <h1>${md(HT('title'))}</h1>
       <p class="lead">${esc(U('homeLead'))}</p>
+      <ol class="h42-steps">${HT('steps').map((x,i)=>`<li>${zic(['book','game','folder'][i])}<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div></li>`).join('')}</ol>
     </div>
     <div class="h42-side">
-      <a class="card h42-cont" href="#${n.h}"><div><span class="k42">${esc(HT('cont'))}</span><h3>${esc(n.t)}</h3>${n.m?`<small>${esc(n.m)}</small>`:''}<span class="btn">▶ ${esc(n.btn)}</span></div><div class="h42-art" aria-hidden="true">${cast('ilham',120,'')}</div></a>
-      <a class="card h42-prog" href="#portfolio"><div><span class="k42">${esc(HT('prog'))}</span><p>${esc(HT('done').replace('{a}',dn).replace('{b}',lids.length))}</p><span class="pf42">${ni('pf')} ${esc(U('myPortfolio'))} <b>${pfCount()}/16</b></span></div><div class="ring-w">${ring(pc)}</div></a>
+      <a class="card h42-cont" href="#${n.h}"><div class="h42-ct"><span class="k42">${esc(n.h==='intro'&&!n.p?HT('here'):HT('cont'))}</span><h3>${esc(n.t)}</h3>${n.m?`<span class="h42-meta">${esc(n.m)}</span>`:''}${n.p?`<span class="h42-bar"><i style="width:${n.p}%"></i></span>`:''}<span class="btn">▶ ${esc(n.btn)}</span></div><div class="h42-art" aria-hidden="true">${cast('ilham',132,'')}</div></a>
+      <a class="card h42-prog" href="#portfolio"><span class="k42">${esc(HT('prog'))}</span>
+        <div class="h42-stats"><div><b>${dn}<small>/${lids.length}</small></b><span>${esc(HT('sL'))}</span></div><div><b>${pfCount()}<small>/16</small></b><span>${esc(HT('sP'))}</span></div><div><b>${pc}<small>%</small></b><span>${esc(HT('sC'))}</span></div></div>
+        <span class="h42-bar"><i style="width:${pc}%"></i></span></a>
     </div>
   </section>
   <section class="m42">
@@ -4465,7 +4510,7 @@ function sysCards(P){
   const ICN=['play','smile','case','medal','search'],TN=['lime','vio','peach','sky','sun'];
   const icFor=(lab,i)=>/oyun|game|игр/i.test(lab)?'game':/ A$| A\b/.test(lab)?'sprout':/ B$| B\b/.test(lab)?'case':/portf/i.test(lab)?'folder':/skill/i.test(lab)?'wand':/^AI/.test(lab)?'robot':'search';
   const cell=(t,lab)=>/oyun|game|игр/i.test(lab)?`<div class="sys-pills">${t.split(/,\s*/).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:`<p>${esc(t)}</p>`;
-  return `<div class="sys-grid">${P.sysRows.map((r,i)=>`<div class="card sys-row tone-${TN[i%5]}"><div class="sys-head">${zic(icFor(r[0],i))}<h3>${esc(r[0])}</h3></div>${r.length>2?`<div class="sys-cols"><div><span class="sys-k">${esc(P.sysHead[1])}</span>${cell(r[1],r[0])}</div><div><span class="sys-k">${esc(P.sysHead[2])}</span>${cell(r[2],r[0])}</div></div>`:`<div class="sys-cols one"><div>${cell(r[1],r[0])}</div></div>`}</div>`).join('')}</div>`;
+  return `<div class="card sys-t"><div class="sys-tr sys-th" aria-hidden="true"><span></span><span>${esc(P.sysHead[1])}</span><span>${esc(P.sysHead[2])}</span></div>${P.sysRows.map((r,i)=>`<div class="sys-tr tone-${TN[i%5]}"><div class="sys-lab">${zic(icFor(r[0],i))}<b>${esc(r[0])}</b></div>${r.length>2?`<div class="sys-c" data-k="${esc(P.sysHead[1])}">${cell(r[1],r[0])}</div><div class="sys-c" data-k="${esc(P.sysHead[2])}">${cell(r[2],r[0])}</div>`:`<div class="sys-c wide">${cell(r[1],r[0])}</div>`}</div>`).join('')}</div>`;
 }
 function vPanel(n){
   n=n||1;const P=C['panel'+n],ids=PANEL_LESSONS[n-1];
